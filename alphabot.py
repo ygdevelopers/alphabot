@@ -17,18 +17,31 @@ from flask_socketio import SocketIO, emit
 #   SECTION 1 — YOUR SETTINGS (EDIT THIS PART ONLY)
 # ================================================================
 
-DELTA_API_KEY    = "YOUR_DELTA_API_KEY_HERE"
-DELTA_API_SECRET = "YOUR_DELTA_API_SECRET_HERE"
-TRADING_MODE     = "demo"   # "demo" = safe testing | "live" = real money
+# ================================================================
+#   SECTION 1 — YOUR SETTINGS
+# ================================================================
+#   This bot reads settings from "Environment Variables" FIRST
+#   (used by Railway/DigitalOcean/Hostinger Variables tab).
+#   If no environment variable is found, it uses the text
+#   written after "or" below — EDIT THAT TEXT if running
+#   on your own PC without setting environment variables.
+# ================================================================
 
-TELEGRAM_BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN"
-TELEGRAM_CHAT_ID   = "YOUR_TELEGRAM_CHAT_ID"
+DELTA_API_KEY    = os.environ.get("DELTA_API_KEY")    or "YOUR_DELTA_API_KEY_HERE"
+DELTA_API_SECRET = os.environ.get("DELTA_API_SECRET") or "YOUR_DELTA_API_SECRET_HERE"
+TRADING_MODE     = os.environ.get("TRADING_MODE")     or "demo"   # "demo" = safe testing | "live" = real money
+
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or "YOUR_TELEGRAM_BOT_TOKEN"
+TELEGRAM_CHAT_ID   = os.environ.get("TELEGRAM_CHAT_ID")   or "YOUR_TELEGRAM_CHAT_ID"
 TELEGRAM_ENABLED   = True
 
 DASHBOARD_HOST   = "0.0.0.0"
-DASHBOARD_PORT   = 5000
-DASHBOARD_SECRET = "alphabot_2024_secret"
-DASHBOARD_USERS  = {"@ALPHA": "@ALPHA01"}
+DASHBOARD_PORT   = int(os.environ.get("PORT") or 5000)   # Railway sets PORT automatically
+DASHBOARD_SECRET = os.environ.get("DASHBOARD_SECRET") or "alphabot_2024_secret"
+
+DASHBOARD_USER     = os.environ.get("DASHBOARD_USER")     or "@ALPHA"
+DASHBOARD_PASSWORD = os.environ.get("DASHBOARD_PASSWORD") or "@ALPHA01"
+DASHBOARD_USERS    = {DASHBOARD_USER: DASHBOARD_PASSWORD}
 
 TRADING_PAIRS = {
     "BTCUSD": {"product_id": 84,    "lot_size": 5, "tick_size": 0.5,  "leverage": 10},
